@@ -1,0 +1,16 @@
+.zig-cache/
+zig-out/
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.tmp-tests/
+third_party/cef/
+.local/
+.tmp-tests/
+
+# Local agent/tooling state (not part of the project)
+.omc/
+.omx/
+.omv/
+.DS_Store
+config.env

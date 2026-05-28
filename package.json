@@ -1,0 +1,21 @@
+{
+  "name": "meeting-companion-runtime",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Node sidecar for Meeting Companion: captures audio and streams it to Deepgram for live transcription.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/malakhov-dmitrii/meeting-companion.git"
+  },
+  "scripts": {
+    "test:live": "node --test scripts/live/*.test.mjs",
+    "live:deepgram": "node scripts/live/run-live-session.mjs",
+    "audio:routing": "node scripts/live/audio-routing.mjs"
+  },
+  "dependencies": {
+    "ws": "^8.19.0",
+    "zero-native": "0.2.0"
+  }
+}

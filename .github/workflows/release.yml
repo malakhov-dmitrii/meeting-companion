@@ -1,0 +1,58 @@
+name: Release
+
+# Builds an unsigned macOS .app bundle and attaches it to the GitHub Release
+# when a v* tag is pushed. These builds are NOT signed or notarized — see the
+# README for how to open them past Gatekeeper.
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-macos:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Set up Zig
+        uses: mlugg/setup-zig@v2
+        with:
+          version: "0.16.0"
+
+      - name: Install dependencies
+        run: |
+          npm install
+          npm install --prefix frontend
+
+      - name: Build package
+        run: zig build -Doptimize=ReleaseSafe package
+
+      - name: Zip the .app bundle
+        run: |
+          cd zig-out/package
+          APP="meeting-companion-0.1.0-macos-ReleaseSafe.app"
+          test -d "$APP"
+          ditto -c -k --keepParent "$APP" "Meeting-Companion-${GITHUB_REF_NAME}-macos.zip"
+
+      - name: Attach to release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: zig-out/package/Meeting-Companion-*-macos.zip
+          body: |
+            Unsigned macOS build. Gatekeeper will block the first launch.
+
+            To open it, right-click the app → Open → Open, or run:
+
+                xattr -dr com.apple.quarantine "/Applications/Meeting Companion.app"
+
+            Prefer building from source? See the README.

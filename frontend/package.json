@@ -1,0 +1,27 @@
+{
+  "name": "zero-native-meeting-companion",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -p tsconfig.json",
+    "test:domain": "rm -rf .tmp-tests && tsc -p tsconfig.test.json && node --test .tmp-tests/meeting/*.test.js",
+    "check": "npm run test:domain && npm run typecheck && npm run build"
+  },
+  "dependencies": {
+    "@tabler/icons-react": "^3.44.0",
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6"
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.0",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.1",
+    "typescript": "^5.9.3",
+    "vite": "^8.0.11"
+  }
+}
